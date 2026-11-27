@@ -46,8 +46,6 @@ def load_ground_truth(xml_path):
         if not name or box is None:
             continue
 
-        # MMDetection's VOC-style loading uses zero-based coordinates.
-        # Convert the VOC XML coordinates to the same convention.
         x1 = float(box.findtext("xmin")) - 1.0
         y1 = float(box.findtext("ymin")) - 1.0
         x2 = float(box.findtext("xmax")) - 1.0
@@ -90,7 +88,7 @@ def main():
     if missing:
         raise ValueError("Missing CSV columns: {}".format(missing))
 
-    # Group predictions by image, preserving their original CSV order.
+    # group predictions by image, preserving their original CSV order.
     by_image = defaultdict(list)
 
     for row in detections:

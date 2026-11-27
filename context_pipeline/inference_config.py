@@ -1,7 +1,6 @@
 
 import argparse
 import os
-
 from mmcv import Config
 from mmdet.datasets import build_dataset
 
