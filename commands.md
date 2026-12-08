@@ -17,7 +17,7 @@ cd /garbage_dump_detection/tools
 
 ---
 
-# PART A — TRAINING DATA
+# PART A - TRAINING DATA
 
 **Purpose:** Generate predictions and labels from the training images, which will later be used to train and validate our Random Forest.
 
@@ -99,7 +99,7 @@ PY
 
 ---
 
-# PART B — TEST DATA
+# PART B - TEST DATA
 
 **Purpose:** Generate detections and labels for evaluating the Random Forest on images not used for its training.
 
