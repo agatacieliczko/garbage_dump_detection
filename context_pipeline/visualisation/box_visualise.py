@@ -10,7 +10,7 @@ import numpy as np
 def find_image(image_path, split):
     """Find the satellite image using its CSV path or image ID."""
     root = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..")
+        os.path.join(os.path.dirname(__file__), "..", "..")
     )
 
     image_name = os.path.basename(image_path)
@@ -47,9 +47,14 @@ def main():
         choices=["train", "test"]
     )
     parser.add_argument(
-        "--output",
-        default="../context_pipeline/box_visualization.png"
+    "--output",
+    default=os.path.join(
+        os.path.dirname(__file__),
+        "..",
+        "outputs",
+        "box_visualization.png"
     )
+    )   
     parser.add_argument(
         "--expansion",
         type=float,
@@ -123,7 +128,6 @@ def main():
 
     image[mask == 1] = blended[mask == 1]
 
-    # OpenCV colors are BGR.
     red = (0, 0, 139)
     blue = (180, 90, 40)
 
