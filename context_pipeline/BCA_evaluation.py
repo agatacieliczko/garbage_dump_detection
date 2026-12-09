@@ -1,6 +1,5 @@
 
 import argparse
-
 import mmcv
 import numpy as np
 from mmcv import Config
