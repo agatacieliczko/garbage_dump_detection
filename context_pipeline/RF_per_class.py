@@ -2,7 +2,12 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.ensemble import RandomForestClassifier
+import os
 
+OUTPUT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 #To train separate RFs per category
 df_train = pd.read_csv("train_labeled.csv")
@@ -56,5 +61,5 @@ plt.ylabel("Importance")
 plt.xticks(rotation=0)
 plt.legend(title="Category")
 plt.tight_layout()
-plt.savefig("Feature_importance_per_class.png", dpi=300)
+plt.savefig(os.path.join(OUTPUT_DIR, "Feature_importance_per_class.png"), dpi=300)
 plt.show()

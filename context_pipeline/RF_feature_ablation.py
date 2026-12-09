@@ -9,6 +9,12 @@ from sklearn.metrics import (
     f1_score,
     classification_report
 )
+import os
+
+OUTPUT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # Load data
 df_train = pd.read_csv("train_labeled.csv")
@@ -161,7 +167,7 @@ fig.suptitle(
 plt.tight_layout()
 
 plt.savefig(
-    "RF_feature_analysis.png",
+    os.path.join(OUTPUT_DIR, "RF_feature_analysis.png"),
     dpi=300,
     facecolor=background,
     bbox_inches="tight"

@@ -9,7 +9,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix, recall_score, classification_report, classification_report
 from sklearn.ensemble import RandomForestClassifier
+import os
 
+OUTPUT_DIR = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "outputs")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 #load csv
 df_train = pd.read_csv("train_labeled.csv")
@@ -103,7 +108,7 @@ ax.set_axisbelow(True)
 ax.legend(frameon=False, labelcolor=brown)
 
 plt.tight_layout()
-plt.savefig("Score_distribution.png", dpi=300, facecolor=background, bbox_inches="tight")
+plt.savefig(os.path.join(OUTPUT_DIR, "Score_distribution.png"), dpi=300, facecolor=background, bbox_inches="tight")
 plt.show()
 
 
@@ -141,7 +146,7 @@ sns.heatmap(conf_matrix, annot=True, fmt='g', cmap='Blues', cbar=False)
 plt.title('Confusion Matrix')
 plt.xlabel('Predicted Labels')
 plt.ylabel('True Labels')
-plt.savefig("Confusion matrix")
+plt.savefig(os.path.join(OUTPUT_DIR, "Confusion_matrix.png"), dpi=300, facecolor=background, bbox_inches="tight")
 plt.show()
 
 
@@ -217,5 +222,5 @@ ax.set_axisbelow(True)
 ax.legend(frameon=False, labelcolor=brown)
 
 plt.tight_layout()
-plt.savefig("Class_imbalance.png", dpi=300, facecolor=background, bbox_inches="tight")
+plt.savefig(os.path.join(OUTPUT_DIR, "Class_imbalance.png"), dpi=300, facecolor=background, bbox_inches="tight")
 plt.show()
