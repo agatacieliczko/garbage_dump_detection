@@ -60,6 +60,7 @@ def extract_features(image, bbox, expansion=0.25):
         hsv, lower_green, upper_green
     ) > 0
 
+    # proportion of green pixels in the surrounding region
     green_fraction = float(green_mask[mask].mean())
 
     # feature 2: edge density using Canny
@@ -186,10 +187,8 @@ def main():
                     )
                 )
 
-    print("Feature extraction complete!")
     print("Images:", len(dataset))
     print("Detections saved:", rows_written)
-    print("Output:", output)
 
 
 if __name__ == "__main__":

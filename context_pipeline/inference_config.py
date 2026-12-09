@@ -48,7 +48,7 @@ def main():
 
     cfg.data.test.test_mode = True
 
-    # Check that MMDetection can load the images correctly.
+    # check if MMDetection can load the images correctly
     dataset = build_dataset(cfg.data.test)
 
     with open(train_list, "r") as f:
@@ -68,7 +68,7 @@ def main():
             )
         )
 
-    # Save the new config without modifying the original.
+    # save the new config without modifying the original
     output_path = os.path.abspath(args.output)
     output_dir = os.path.dirname(output_path)
 
