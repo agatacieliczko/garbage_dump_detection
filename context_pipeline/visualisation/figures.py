@@ -11,7 +11,13 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 df = pd.read_csv(CSV_PATH)
 
 
-features = ["score", "green_fraction", "edge_density"]
+features = [
+    "score",
+    "green_fraction",
+    "edge_density",
+    "texture_std",
+    "edge_orientation_coherence"
+]
 
 class_names = {
     0: "Domestic",
@@ -27,7 +33,7 @@ pink = "#efbdbd"
 dark_blue = "#1c375f"
 background = "#e3dfd7"
 
-fig, axes = plt.subplots(3, 4, figsize=(16, 10))
+fig, axes = plt.subplots(5, 4, figsize=(16, 15))
 fig.patch.set_facecolor(background)
 
 for row, feature in enumerate(features):
