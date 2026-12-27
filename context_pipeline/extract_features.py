@@ -14,7 +14,6 @@ def extract_features(image, bbox, expansion=0.25):
     height, width = image.shape[:2]
     x1, y1, x2, y2 = map(float, bbox)
 
-    # clipping bounding box to the original image
     x1 = max(0, min(width, x1))
     x2 = max(0, min(width, x2))
     y1 = max(0, min(height, y1))
@@ -24,9 +23,9 @@ def extract_features(image, bbox, expansion=0.25):
     bh = y2 - y1
 
     if bw <= 0 or bh <= 0:
-        return np.nan, np.nan
+        return np.nan, np.nan, np.nan, np.nan
 
-    # expanding the box by 25% on each side
+    # expand bounding box by 25% on each side
     ex1 = max(0, int(np.floor(x1 - expansion * bw)))
     ey1 = max(0, int(np.floor(y1 - expansion * bh)))
     ex2 = min(width, int(np.ceil(x2 + expansion * bw)))
@@ -35,9 +34,9 @@ def extract_features(image, bbox, expansion=0.25):
     region = image[ey1:ey2, ex1:ex2]
 
     if region.size == 0:
-        return np.nan, np.nan
+        return np.nan, np.nan, np.nan, np.nan
 
-    # building mask for surrounding region.
+    # use only pixels outside the original box
     mask = np.ones(region.shape[:2], dtype=bool)
 
     bx1 = max(0, int(np.floor(x1)) - ex1)
@@ -48,9 +47,9 @@ def extract_features(image, bbox, expansion=0.25):
     mask[by1:by2, bx1:bx2] = False
 
     if not mask.any():
-        return np.nan, np.nan
+        return np.nan, np.nan, np.nan, np.nan
 
-    # feature 1: green pixel fraction using HSV
+    # Green fraction
     hsv = cv2.cvtColor(region, cv2.COLOR_BGR2HSV)
 
     lower_green = np.array([35, 40, 40], dtype=np.uint8)
@@ -60,16 +59,48 @@ def extract_features(image, bbox, expansion=0.25):
         hsv, lower_green, upper_green
     ) > 0
 
-    # proportion of green pixels in the surrounding region
     green_fraction = float(green_mask[mask].mean())
 
-    # feature 2: edge density using Canny
+    # Convert image to grayscale
     gray = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY)
+
+    # Edge density
     edges = cv2.Canny(gray, 100, 200) > 0
 
     edge_density = float(edges[mask].mean())
 
-    return green_fraction, edge_density
+    # Texture variation
+    texture_std = float(gray[mask].std())
+
+    # FEATURE 4: Edge orientation coherence
+    # Calculate horizontal and vertical brightness gradients
+    gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1, ksize=3)
+
+    # Calculate gradient orientation in radians
+    angles = np.arctan2(gy, gx)
+
+    # Consider only edge pixels outside the original box
+    valid_edges = edges & mask & ((gx * gx + gy * gy) > 1e-6)
+
+    if valid_edges.any():
+        edge_angles = angles[valid_edges]
+
+        mean_cos = np.cos(2 * edge_angles).mean()
+        mean_sin = np.sin(2 * edge_angles).mean()
+
+        edge_orientation_coherence = float(
+            np.sqrt(mean_cos ** 2 + mean_sin ** 2)
+        )
+    else:
+        edge_orientation_coherence = 0.0
+
+    return (
+        green_fraction,
+        edge_density,
+        texture_std,
+        edge_orientation_coherence
+    )
 
 
 def get_image_path(dataset, index):
