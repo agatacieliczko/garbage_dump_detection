@@ -18,7 +18,14 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 #load csv
 df_train = pd.read_csv("train_labeled.csv")
-features = ["score","class_id","green_fraction","edge_density"]
+features = [
+    "score",
+    "class_id",
+    "green_fraction",
+    "edge_density",
+    "texture_std",
+    "edge_orientation_coherence"
+]
 X_train = df_train[features]
 y_train = df_train["label"]
 
@@ -35,7 +42,14 @@ print(y_train.map({0: "False positive",1: "True positive"}).value_counts())
 
 #Load test set'
 df_test = pd.read_csv("test_labeled.csv")
-features = ["score","class_id","green_fraction","edge_density"]
+features = [
+    "score",
+    "class_id",
+    "green_fraction",
+    "edge_density",
+    "texture_std",
+    "edge_orientation_coherence"
+]
 X_test = df_test[features]
 y_test = df_test["label"]
 
