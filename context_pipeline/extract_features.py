@@ -147,7 +147,8 @@ def main():
         "image_index", "image_path",
         "class_id", "class_name",
         "score", "x1", "y1", "x2", "y2",
-        "green_fraction", "edge_density"
+        "green_fraction", "edge_density",
+        "texture_std", "edge_orientation_coherence"
     ]
 
     rows_written = 0
@@ -189,7 +190,7 @@ def main():
                     if score < args.min_score:
                         continue
 
-                    green, edge = extract_features(
+                    green, edge, texture, orientation = extract_features(
                         image,
                         [x1, y1, x2, y2],
                         args.expansion
@@ -206,7 +207,9 @@ def main():
                         "x2": x2,
                         "y2": y2,
                         "green_fraction": green,
-                        "edge_density": edge
+                        "edge_density": edge,
+                        "texture_std": texture,
+                        "edge_orientation_coherence": orientation
                     })
 
                     rows_written += 1
