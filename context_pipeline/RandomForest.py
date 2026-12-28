@@ -71,6 +71,94 @@ classifier.fit(X_train, y_train)
 probabilities = classifier.predict_proba(X_test)[:, 1]
 y_pred = (probabilities >= 0.360626).astype(int)
 
+# Detection-level evaluation
+
+df_test["pred_label"] = y_pred
+
+# Keep detections accepted by the Random Forest
+kept = df_test[df_test["pred_label"] == 1]
+
+# Count retained true and false positives
+tp = (kept["label"] == 1).sum()
+fp = (kept["label"] == 0).sum()
+
+# Total annotated dumpsites in the test dataset
+total_gt = 906
+
+precision = tp / float(tp + fp) if tp + fp > 0 else 0
+recall = tp / float(total_gt)
+f1 = (
+    2 * precision * recall / (precision + recall)
+    if precision + recall > 0 else 0
+)
+
+print("\nBCA-Net + Random Forest")
+print("-------------------------")
+print("True positives:", tp)
+print("False positives:", fp)
+print("Precision: {:.2f}%".format(precision * 100))
+print("Recall: {:.2f}%".format(recall * 100))
+print("F1-score: {:.2f}%".format(f1 * 100))
+
+# Original BCA-Net at the same candidate score cutoff (0.01)
+
+bca_tp = (df_test["label"] == 1).sum()
+bca_fp = (df_test["label"] == 0).sum()
+
+bca_precision = bca_tp / float(bca_tp + bca_fp)
+bca_recall = bca_tp / float(total_gt)
+
+print("\nOriginal BCA-Net (score >= 0.01)")
+print("-------------------------")
+print("True positives:", bca_tp)
+print("False positives:", bca_fp)
+print("Precision: {:.2f}%".format(bca_precision * 100))
+print("Recall: {:.2f}%".format(bca_recall * 100))
+
+# Compare BCA-Net confidence-only filtering
+# at approximately the same recall as Random Forest
+
+target_recall = recall  # RF detection recall (0.5563)
+
+best_result = None
+
+for threshold in sorted(df_test["score"].unique()):
+
+    selected = df_test[df_test["score"] >= threshold]
+
+    tp_bca = (selected["label"] == 1).sum()
+    fp_bca = (selected["label"] == 0).sum()
+
+    precision_bca = (
+        tp_bca / float(tp_bca + fp_bca)
+        if tp_bca + fp_bca > 0 else 0
+    )
+
+    recall_bca = tp_bca / float(total_gt)
+
+    # Keep baseline recall at least as high as RF recall
+    if recall_bca >= target_recall:
+
+        if (
+            best_result is None
+            or precision_bca > best_result[1]
+        ):
+            best_result = (
+                threshold,
+                precision_bca,
+                recall_bca,
+                tp_bca,
+                fp_bca
+            )
+
+if best_result is not None:
+    print("\nBCA-Net at matched recall")
+    print("-------------------------")
+    print("Score threshold: {:.4f}".format(best_result[0]))
+    print("True positives:", best_result[3])
+    print("False positives:", best_result[4])
+    print("Precision: {:.2f}%".format(best_result[1] * 100))
+    print("Recall: {:.2f}%".format(best_result[2] * 100))
 
 
 

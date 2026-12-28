@@ -1,0 +1,7 @@
+Method,TP,FP,Precision (%),Recall (%),F1 (%)
+BCA-Net (score >= 0.01),796,7174,9.99,87.86,17.94
+BCA-Net (score >= 0.50),443,355,55.51,48.9,52.0
+RF original context,466,395,54.12,51.43,52.74
+BCA matched to RF original context,467,394,54.24,51.55,52.86
+RF extended context,458,343,57.18,50.55,53.66
+BCA matched to RF extended context,460,387,54.31,50.77,52.48
