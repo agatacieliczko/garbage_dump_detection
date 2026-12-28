@@ -57,15 +57,19 @@ y_test = df_test["label"]
 
 #predict
 #tuned via tuning.py
-classifier = RandomForestClassifier(class_weight = "balanced", 
-                                    max_depth = 20,
-                                    min_samples_leaf = 2,
-                                    min_samples_split = 5,
-                                    n_estimators = 200,
-                                    random_state=42
-                                    ) 
+classifier = RandomForestClassifier(
+    n_estimators=1000,
+    max_depth=12,
+    min_samples_leaf=2,
+    min_samples_split=5,
+    class_weight=None,
+    max_features="sqrt",
+    random_state=42,
+    n_jobs=4
+)
 classifier.fit(X_train, y_train)
-y_pred = classifier.predict(X_test)
+probabilities = classifier.predict_proba(X_test)[:, 1]
+y_pred = (probabilities >= 0.360626).astype(int)
 
 
 
