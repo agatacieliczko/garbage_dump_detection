@@ -1,0 +1,6 @@
+Method,Average Precision
+BCA-Net only,0.5689440728861659
+RF score only,0.5085275626538746
+RF + green fraction,0.5380196197268616
+RF + edge density,0.5445897284918937
+RF + both features,0.550553842509544
