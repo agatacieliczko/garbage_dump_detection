@@ -184,16 +184,15 @@ print("\nSaved results:", csv_path)
 plot_df = results_df.set_index("Method").loc[order]
 
 colors = [
-    "#a6a6a6",  # BCA-Net
-    "#748399",  # RF score
-    "#78906e",  # Green
-    "#bb866a",  # Edge
-    "#b9a2c6",  # Texture
-    "#8da9b6",  # Orientation
-    "#3f432c",  # Green + edge
-    "#546e56"   # All context
+    "#1c375f",  # BCA-Net
+    "#efbdbd",  # RF score
+    "#3f432c",  # Green
+    "#aaa49b",  # Edge
+    "#301900",  # Texture
+    "#79838a",  # Orientation
+    "#b48c8b",  # Green + edge
+    "#a08e80"   # All
 ]
-
 fig, ax = plt.subplots(figsize=(10, 5.5))
 
 bars = ax.barh(

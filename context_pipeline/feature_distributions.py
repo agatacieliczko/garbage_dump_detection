@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 #code for the boxplot
 df = pd.read_csv("test_labeled.csv")
 
-features = ["score", "green_fraction", "edge_density"]
+features = ["score", "green_fraction", "edge_density", ]
 
 class_names = {
     0: "Domestic",
@@ -20,7 +20,8 @@ dark_green = "#3f432c"
 brown = "#301900"
 pink = "#efbdbd"
 dark_blue = "#1c375f"
-background = "#e3dfd7"
+# background = "#e3dfd7"
+background = "white"
 
 fig, axes = plt.subplots(3, 4, figsize=(16, 10))
 fig.patch.set_facecolor(background)

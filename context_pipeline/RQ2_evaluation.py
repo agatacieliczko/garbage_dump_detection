@@ -45,9 +45,9 @@ experiments = {
 }
 
 colors = {
-    "BCA-Net only": "#9c9b95",
-    "RF original context": "#64714d",
-    "RF extended context": "#b87757"
+    "BCA-Net only": "#1c375f",
+    "RF original context": "#79838a",
+    "RF extended context": "#b48c8b"
 }
 
 
